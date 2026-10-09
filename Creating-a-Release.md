@@ -17,6 +17,11 @@ Follow this procedure to create a new release.
 * Update the documentation, if necessary.
 
 ## Testing
+* At any time, create a new release candidate by running the `Release` workflow manually, or via the GitHub CLI:
+  ```bash
+  gh workflow run release.yml --ref release/x.y.z  # Creates the next RC x.y.z-rcN
+  ```
+
 * Create a release `3.x.x-rc1` in Github (Marked as _Pre-release_) from the release branch (the corresponding tag is created automatically)
 * Run all tests from the Github Release Assets (`nfft-3.x.x.tar.gz`)
 * Test the build scripts (`windows-build-mex.sh`, `linux-build-mex.sh`, and `macos-build-mex.sh`) and update if necessary
