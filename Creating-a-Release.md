@@ -13,8 +13,8 @@ Follow this procedure to create a new release.
 
 * Bump the version number in `configure.ac`: Set `nfft_version_major`, `nfft_version_minor`, and `nfft_version_patch` to `x`, `y`, and `z`, respectively.
 * ABI changes: Check if `SHARED_VERSION_INFO` needs to be bumped in `configure.ac`. Any ABI changes, even if backwards compatible, require an update. A coding agent can help with making this decision by analyzing all commits on the release branch since the last release.
-* Update `ChangeLog`
-* Update the documentation, if necessary
+* Update `ChangeLog` with the changes for this release: Copy the release notes from the corresponding GitHub release draft that should have been created automatically when the release branch was created. Adjust wording et cetera as needed. We use https://keepachangelog.com/en/1.1.0/ with the addition of a `Chores` section for things like docs, GH workflow changes.
+* Update the documentation, if necessary.
 
 ## Testing
 * Create a release `3.x.x-rc1` in Github (Marked as _Pre-release_) from the release branch (the corresponding tag is created automatically)
