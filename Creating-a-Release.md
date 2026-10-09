@@ -1,5 +1,5 @@
 ### Preparation
-* Choose the version number for the next release versus the last released version `x.y.z`:
+* Choose the version number for the next release:
   - Bump the patch version `z` for bug fixes and smaller changes that don't affect the API, ABI or library behavior.
   - Bump the minor version `y` for moderate changes that keep the API backwards-compatible. API or ABI changes
     are acceptable, but need clear documentation in the release notes.
