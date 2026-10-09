@@ -1,4 +1,6 @@
-### Preparation
+Follow this procedure to create a new release.
+
+## Preparation
 * Choose the version number `x.y.z` for the next release:
   - Bump the patch version `z` for bug fixes and smaller changes that don't affect the API, ABI or library behavior.
   - Bump the minor version `y` for moderate changes that keep the API backwards-compatible. Breaking API or ABI changes
@@ -6,12 +8,15 @@
   - Bump the major version `x` for larger structural changes like major API rewrites or breaking changes.
 * Check if all issues corresponding to the release are closed. Postpone issues to a later release, if necessary.
 * Create the release branch `release/x.y.z`.
+
+## On the release branch
+
 * On the release branch, bump the version number in `configure.ac`: Set `nfft_version_major`, `nfft_version_minor`, and `nfft_version_patch` to `x`, `y`, and `z`, respectively.
 * Check if `SHARED_VERSION_INFO` needs to be bumped in `configure.ac`. Any ABI changes, even if backwards compatible, require an update. A coding agent can help with making this decision by analyzing all commits on the release branch since the last release.
 * Update `ChangeLog`
 * Update the documentation, if necessary
 
-### Testing
+## Testing
 * Create a release `3.x.x-rc1` in Github (Marked as _Pre-release_) from the release branch (the corresponding tag is created automatically)
 * Run all tests from the Github Release Assets (`nfft-3.x.x.tar.gz`)
 * Test the build scripts (`windows-build-mex.sh`, `linux-build-mex.sh`, and `macos-build-mex.sh`) and update if necessary
@@ -19,13 +24,13 @@
 * Check that the doxygen documentation in `doc/html`
 * Repeat this process if necessary
 
-### Create the release
+## Create the release
 * Merge branch `release/3.x.x` into  `master`
 * Create the release from `master` branch
 * Add release to the webpage
 * Build the binaries and add them to the webpage
 * Add the current doxygen documentation to the webpage, if it changed
 
-### Afterwards
+## Afterwards
 * Merge branch `master` into  `develop`
 * Bump `NFFT_VERSION` in `configure.ac`
