@@ -12,7 +12,7 @@ Follow this procedure to create a new release.
 ## On the release branch
 
 * Bump the version number in `configure.ac`: Set `nfft_version_major`, `nfft_version_minor`, and `nfft_version_patch` to `x`, `y`, and `z`, respectively.
-* Check if `SHARED_VERSION_INFO` needs to be bumped in `configure.ac`. Any ABI changes, even if backwards compatible, require an update. A coding agent can help with making this decision by analyzing all commits on the release branch since the last release.
+* ABI changes: Check if `SHARED_VERSION_INFO` needs to be bumped in `configure.ac`. Any ABI changes, even if backwards compatible, require an update. A coding agent can help with making this decision by analyzing all commits on the release branch since the last release.
 * Update `ChangeLog`
 * Update the documentation, if necessary
 
