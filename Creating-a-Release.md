@@ -18,7 +18,7 @@ Follow this procedure to create a new release.
 
 ## Testing
 
-* At any time, create a new release candidate (automatically numbered 1,2,...) by running the `Release` workflow manually, or via the GitHub CLI:
+* At any time, create a new release candidate (automatically numbered 1,2,...) by running the `Release` workflow on the release branch manually in the web UI, or via the GitHub CLI:
   ```bash
   gh workflow run release.yml --ref release/x.y.z  # Creates the next RC x.y.z-rcN.
   ```
@@ -31,12 +31,16 @@ Follow this procedure to create a new release.
 
 ## Create the release
 
-* Create the final release by running the `Release` workflow manually, or via the GitHub CLI:
+* On your local host, finish the release as per GitFlow:
+  - Merge the release branch to `master`.
+  - Create an annotated tag off `master` with comment `x.y.z`.
+  - Merge the release branch to develop. This step can result in conflicts.
+  - Delete the release branch.
+  Push your local changes to GitHub: `git push origin develop master x.y.z :release/x.y.z`
+* Create the final GitHub release by running the `Release` workflow on the master branch manually in the web UI, or via the GitHub CLI:
   ```bash
-  gh workflow run release.yml --ref release/x.y.z  -f final=true  # Creates the final release x.y.z.
+  gh workflow run release.yml --ref master  # Creates the final release x.y.z.
   ```
-* Merge branch `release/3.x.x` into  `master`
-* Create the release from `master` branch
 * Add release to the webpage
 * Build the binaries and add them to the webpage
 * Add the current doxygen documentation to the webpage, if it changed
