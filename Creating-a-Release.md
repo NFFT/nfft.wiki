@@ -35,7 +35,6 @@ Follow this procedure to create a new release.
   ```bash
   gh workflow run release.yml --ref release/x.y.z  -f final=true  # Creates the final release x.y.z.
   ```
-
 * Merge branch `release/3.x.x` into  `master`
 * Create the release from `master` branch
 * Add release to the webpage
