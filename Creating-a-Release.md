@@ -1,10 +1,15 @@
 ### Preparation
-* Check if all issues corresponding to the release are closed (postpone some issues to a later release, if necessary)
-* Create the release branch `release/3.x.x`
+* Chose the version number for the next release versus the last released version `x.y.z`:
+  - Bump the patch version `z` for bug fixes and smaller changes that don't affect the API, ABI or library behavior.
+  - Bump the minor version `y` for moderate changes that keep the API backwards-compatible. API or ABI changes
+    are acceptable, but need clear documentation in the release notes.
+  - Bump the major version `x` for larger structural changes like major API rewrites or breaking changes.
+* Check if all issues corresponding to the release are closed. Postpone issues to a later release, if necessary.
+* Create the release branch `release/x.y.z`.
+* On the release branch, bump the version number in `configure.ac`: Set `nfft_version_major`, `nfft_version_minor`, and `nfft_version_patch` to `x`, `y`, and `z`, respectively.
+* Check if `SHARED_VERSION_INFO` needs to be bumped in `configure.ac`. Any ABI changes, even if backwards compatible, require an update. A coding agent can help with making this decision by analyzing all commits on the release branch since the last release.
 * Update `ChangeLog`
 * Update the documentation, if necessary
-* Check if `NFFT_VERSION` in `configure.ac` is correct
-* Bump the `SHARED_VERSION_INFO` in `configure.ac` if necessary
 
 ### Testing
 * Create a release `3.x.x-rc1` in Github (Marked as _Pre-release_) from the release branch (the corresponding tag is created automatically)
