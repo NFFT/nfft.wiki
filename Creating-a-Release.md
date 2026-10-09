@@ -32,11 +32,11 @@ Follow this procedure to create a new release.
 ## Create the release
 
 * On your local host, finish the release as per GitFlow:
-  - Merge the release branch to `master`.
-  - Create an annotated tag off `master` with comment `x.y.z`.
-  - Merge the release branch to develop. This step can result in conflicts.
-  - Delete the release branch.
-  Push your local changes to GitHub: `git push origin develop master x.y.z :release/x.y.z`
+  - Merge the release branch `release/x.y.z` to `master`: `git checkout master && git merge release/x.y.z`
+  - Create an annotated tag off `master` with comment `x.y.z`: `git tag -a "x.y.z" -m "x.y.z"`
+  - Merge the release branch to develop (merge conflicts possible): `git checkout develop && git merge release/x.y.z`
+  - Delete the release branch: `git branch -D release/x.y.z`
+  - Push local changes to GitHub: `git push origin develop master x.y.z :release/x.y.z`
 * Create the final GitHub release by running the `Release` workflow on the master branch manually in the web UI, or via the GitHub CLI:
   ```bash
   gh workflow run release.yml --ref master  # Creates the final release x.y.z.
