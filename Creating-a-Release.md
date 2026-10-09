@@ -44,7 +44,3 @@ Follow this procedure to create a new release.
 * Add release to the webpage
 * Build the binaries and add them to the webpage
 * Add the current doxygen documentation to the webpage, if it changed
-
-## Afterwards
-* Merge branch `master` into  `develop`
-* Bump `NFFT_VERSION` in `configure.ac`
