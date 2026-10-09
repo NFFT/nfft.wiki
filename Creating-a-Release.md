@@ -1,8 +1,8 @@
 ### Preparation
 * Choose the version number `x.y.z` for the next release:
   - Bump the patch version `z` for bug fixes and smaller changes that don't affect the API, ABI or library behavior.
-  - Bump the minor version `y` for moderate changes that keep the API backwards-compatible. API or ABI changes
-    are acceptable, but need clear documentation in the release notes.
+  - Bump the minor version `y` for moderate changes that keep the API backwards-compatible. Breaking API or ABI changes
+    can be acceptable, but need clear documentation in the release notes.
   - Bump the major version `x` for larger structural changes like major API rewrites or breaking changes.
 * Check if all issues corresponding to the release are closed. Postpone issues to a later release, if necessary.
 * Create the release branch `release/x.y.z`.
