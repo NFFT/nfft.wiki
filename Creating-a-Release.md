@@ -17,19 +17,25 @@ Follow this procedure to create a new release.
 * Update the documentation, if necessary.
 
 ## Testing
-* At any time, create a new release candidate by running the `Release` workflow manually, or via the GitHub CLI:
-  ```bash
-  gh workflow run release.yml --ref release/x.y.z  # Creates the next RC x.y.z-rcN
-  ```
 
-* Create a release `3.x.x-rc1` in Github (Marked as _Pre-release_) from the release branch (the corresponding tag is created automatically)
-* Run all tests from the Github Release Assets (`nfft-3.x.x.tar.gz`)
-* Test the build scripts (`windows-build-mex.sh`, `linux-build-mex.sh`, and `macos-build-mex.sh`) and update if necessary
-* Perform exhaustive unit tests (configure with `--enable-exhaustive-unit-tests`) with Matlab on both Windows and Linux
-* Check that the doxygen documentation in `doc/html`
-* Repeat this process if necessary
+* At any time, create a new release candidate (automatically numbered 1,2,...) by running the `Release` workflow manually, or via the GitHub CLI:
+  ```bash
+  gh workflow run release.yml --ref release/x.y.z  # Creates the next RC x.y.z-rcN.
+  ```
+  This tags a new release candidate and creates a corresponding GitHub release marked as pre-release.
+* Run all tests from the Github Release Assets (`nfft-x.y.z-rcN.tar.gz`).
+* Test the build scripts (`windows-build-mex.sh`, `linux-build-mex.sh`, and `macos-build-mex.sh`) and update if necessary.
+* Perform exhaustive unit tests (configure with `--enable-exhaustive-unit-tests`) with Matlab on both Windows and Linux.
+* Check that the doxygen documentation is present in `doc/html`.
+* Repeat this process until all issues have been resolved.
 
 ## Create the release
+
+* Create the final release by running the `Release` workflow manually, or via the GitHub CLI:
+  ```bash
+  gh workflow run release.yml --ref release/x.y.z  -f final=true  # Creates the final release x.y.z.
+  ```
+
 * Merge branch `release/3.x.x` into  `master`
 * Create the release from `master` branch
 * Add release to the webpage
