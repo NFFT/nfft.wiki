@@ -19,10 +19,11 @@ Follow this procedure to create a new release.
 ## 3. Testing
 
 1. At any time, create a new release candidate (automatically numbered 1,2,...) by running the `Release` workflow on the release branch manually in the web UI, or via the GitHub CLI:
-  ```bash
-  gh workflow run release.yml --ref release/x.y.z  # Creates the next RC x.y.z-rcN.
-  ```
+    ```bash
+    gh workflow run release.yml --ref release/x.y.z  # Creates the next RC x.y.z-rcN.
+    ```
   This tags a new release candidate and creates a corresponding GitHub release marked as pre-release.
+
 2. Run all tests from the Github Release Assets (`nfft-x.y.z-rcN.tar.gz`).
 3. Test the build scripts (`windows-build-mex.sh`, `linux-build-mex.sh`, and `macos-build-mex.sh`) and update if necessary.
 4. Perform exhaustive unit tests (configure with `--enable-exhaustive-unit-tests`) with Matlab on both Windows and Linux.
