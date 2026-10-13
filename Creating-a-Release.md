@@ -2,10 +2,10 @@ Follow this procedure to create a new release.
 
 ## 1. Preparation
 1. Choose the version number `x.y.z` for the next release:
-  - Bump the patch version `z` for bug fixes and smaller changes that don't affect the API, ABI or library behavior.
-  - Bump the minor version `y` for moderate changes that keep the API backwards-compatible. Breaking API or ABI changes
-    can be acceptable, but need a clear mention in the release notes.
-  - Bump the major version `x` for larger structural changes like major API rewrites or breaking changes.
+    - Bump the patch version `z` for bug fixes and smaller changes that don't affect the API, ABI or library behavior.
+    - Bump the minor version `y` for moderate changes that keep the API backwards-compatible. Breaking API or ABI changes
+      can be acceptable, but need a clear mention in the release notes.
+    - Bump the major version `x` for larger structural changes like major API rewrites or breaking changes.
 2. Check if all issues corresponding to the release are closed. Postpone issues to a later release, if necessary.
 3. Create the release branch `release/x.y.z`.
 
